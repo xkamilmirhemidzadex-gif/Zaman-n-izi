@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zamanın İzi — Antika və Rəsm Satış Platforması</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#f7f3ec;color:#2d261f}
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{font:inherit}
+header{background:#211b17;color:#fff;position:sticky;top:0;z-index:50}
+.nav{max-width:1240px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:22px}
+.logo{font-family:Georgia,serif;font-size:24px;font-weight:bold;white-space:nowrap}.logo span{color:#c7a66a}
+.navlinks{display:flex;gap:18px;margin-left:auto}.navlinks a{color:#eee;font-size:14px}
+.actions{display:flex;gap:8px;align-items:center}
+.btn{border:1px solid #c7a66a;background:transparent;color:#fff;padding:10px 14px;border-radius:7px;cursor:pointer}
+.btn.gold{background:#c7a66a;color:#211b17;font-weight:bold}
+.user-chip{display:none;align-items:center;gap:8px;padding:7px 10px;border:1px solid #5a4b3f;border-radius:20px;cursor:pointer}
+.user-chip.show{display:flex}
+.avatar{width:28px;height:28px;border-radius:50%;object-fit:cover;background:#c7a66a;display:grid;place-items:center;color:#211b17;font-weight:bold}
+.hero{background:linear-gradient(120deg,#211b17,#443329 55%,#7a6247);color:#fff}
+.hero-inner{max-width:1240px;margin:auto;padding:64px 20px 70px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.eyebrow{color:#d6b77a;text-transform:uppercase;letter-spacing:3px;font-size:12px;margin-bottom:14px}
+h1{font-family:Georgia,serif;font-size:50px;line-height:1.08;margin-bottom:18px}
+.hero p{font-size:18px;line-height:1.65;color:#eee;max-width:680px}
+.hero-buttons{display:flex;gap:12px;margin-top:25px;flex-wrap:wrap}
+.searchbox{margin-top:28px;background:#fff;padding:7px;border-radius:10px;display:flex;max-width:680px}
+.searchbox input{border:0;outline:0;padding:13px;flex:1}
+.searchbox button{border:0;background:#c7a66a;padding:0 20px;border-radius:7px;font-weight:bold;cursor:pointer}
+.hero-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:28px}
+.hero-card .symbol{text-align:center;font-size:75px}.hero-card h3{text-align:center;font-family:Georgia,serif;font-size:25px}
+.hero-card p{text-align:center;font-size:14px;margin-top:8px;color:#ddd}
+section{max-width:1240px;margin:auto;padding:55px 20px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}
+.section-head h2{font-family:Georgia,serif;font-size:32px}.section-head p{color:#71675d;margin-top:5px}
+.categories,.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.category{background:#fff;border:1px solid #e5ddd2;border-radius:12px;padding:15px;text-align:center;cursor:pointer;transition:.2s}
+.category:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(50,35,20,.08)}
+.category img{width:100%;height:145px;object-fit:cover;border-radius:8px;margin-bottom:12px}
+.category .placeholder{height:145px;border-radius:8px;background:linear-gradient(135deg,#ded2bf,#a88b67);display:grid;place-items:center;font-size:55px;margin-bottom:12px}
+.category h3{font-family:Georgia,serif}.category p{font-size:13px;color:#786e64;margin-top:6px}
+.category .choose{margin-top:10px;color:#6f5737;font-weight:bold;font-size:12px}
+.product{background:#fff;border:1px solid #e5ddd2;border-radius:12px;overflow:hidden}
+.product-img{height:220px;background:#ded2bf;display:grid;place-items:center}.product-img img{width:100%;height:100%;object-fit:cover}
+.product-body{padding:16px}.tag{display:inline-block;background:#eee5d8;color:#705838;padding:5px 8px;border-radius:20px;font-size:11px}
+.product h3{font-family:Georgia,serif;font-size:19px;margin:8px 0}.product p{font-size:13px;color:#777;line-height:1.5}
+.price{font-weight:bold;font-size:19px;margin-top:12px}.seller{font-size:12px;color:#8a7c70;margin-top:8px}
+.about{background:#211b17;color:#fff}.about-inner{max-width:1240px;margin:auto;padding:55px 20px}.about h2{font-family:Georgia,serif;font-size:34px;margin-bottom:15px}.about p{line-height:1.7;color:#ddd}
+footer{background:#15110e;color:#aaa;text-align:center;padding:25px 20px;font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:100;align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex}.box{background:#fff;width:min(540px,100%);max-height:92vh;overflow:auto;border-radius:16px;padding:28px;position:relative}.box.wide{width:min(1050px,100%)}
+.close{position:absolute;right:12px;top:8px;border:0;background:none;font-size:30px;cursor:pointer;color:#76695f}
+.box h2{font-family:Georgia,serif;margin-bottom:8px}.sub{color:#76695f;font-size:14px;margin-bottom:20px;line-height:1.5}
+.tabs{display:flex;gap:5px;background:#f2ede5;padding:5px;border-radius:9px;margin-bottom:18px}
+.tabs button{flex:1;border:0;background:transparent;padding:10px;border-radius:7px;cursor:pointer}.tabs button.active{background:#fff;box-shadow:0 2px 8px #0001;font-weight:bold}
+label{display:block;font-size:13px;font-weight:bold;margin:12px 0 6px}
+input,textarea,select{width:100%;border:1px solid #d8cec0;border-radius:8px;padding:11px;outline:none;background:#fff}
+textarea{min-height:110px;resize:vertical}.submit{width:100%;border:0;background:#c7a66a;padding:13px;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:16px}
+.msg{margin-top:12px;font-size:14px;line-height:1.5}.okmsg{color:#456b40}.errmsg{color:#a33}
+.profile-head{display:flex;gap:16px;align-items:center;margin-bottom:22px}.profile-big{width:72px;height:72px;border-radius:50%;object-fit:cover;background:#c7a66a;display:grid;place-items:center;font-size:26px;font-weight:bold}
+.role{display:inline-block;margin-top:5px;background:#eee5d8;padding:4px 8px;border-radius:20px;font-size:11px}.admin-badge{background:#211b17;color:#d6b77a}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.admin-card{border:1px solid #e2d8ca;border-radius:10px;padding:16px;background:#faf8f4}
+.admin-card h3{font-family:Georgia,serif;margin-bottom:8px}.admin-list{display:grid;gap:10px;margin-top:12px}
+.admin-item{display:flex;gap:10px;align-items:center;border:1px solid #e5ddd2;padding:10px;border-radius:9px;background:#fff}
+.admin-item img{width:58px;height:58px;object-fit:cover;border-radius:7px}.admin-item .grow{flex:1}
+.smallbtn{border:1px solid #c7a66a;background:#fff;padding:7px 9px;border-radius:7px;cursor:pointer}.danger{border-color:#b55;color:#a33}.ok{border-color:#6a8f64;color:#456b40}
+.empty{padding:35px;text-align:center;color:#7c7167;background:#fff;border:1px dashed #d8cec0;border-radius:12px;grid-column:1/-1}
+.hint{background:#f5efe5;border:1px solid #e5d8c7;border-radius:9px;padding:12px;font-size:13px;line-height:1.5;color:#6e5b48;margin-bottom:15px}
+@media(max-width:850px){.navlinks{display:none}.hero-inner{grid-template-columns:1fr}h1{font-size:40px}.categories,.products{grid-template-columns:repeat(2,1fr)}.admin-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.logo{font-size:19px}.hero-inner{padding:48px 16px}.hero p{font-size:16px}section{padding:42px 16px}.categories,.products{grid-template-columns:1fr}.section-head{display:block}.user-chip span{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+<nav class="nav">
+<div class="logo">Zamanın <span>İzi</span></div>
+<div class="navlinks">
+<a href="#home">Ana səhifə</a><a href="#categories">Kateqoriyalar</a><a href="#works">Əsərlər</a><a href="#about">Haqqımızda</a>
+</div>
+<div class="actions">
+<button id="loginBtn" class="btn" onclick="openAuth('login')">Giriş</button>
+<button id="registerBtn" class="btn gold" onclick="openAuth('register')">Qeydiyyat</button>
+<div id="userChip" class="user-chip" onclick="openProfile()"><div id="avatar" class="avatar">U</div><span id="userName">Profil</span></div>
+</div>
+</nav>
+</header>
+
+<main id="home">
+<div class="hero"><div class="hero-inner">
+<div>
+<div class="eyebrow">Rəqəmsal antika və incəsənət satış platforması</div>
+<h1>Zamanın izini<br>gələcəyə daşıyırıq.</h1>
+<p>Hər kəs öz əsərinin şəklini əlavə edə, qiymət qoya, məlumat yaza və uyğun kateqoriyanı seçə bilər. Elan yalnız administrator təsdiq etdikdən sonra həmin kateqoriyada satışa çıxır.</p>
+<div class="hero-buttons"><button class="btn gold" onclick="openListing()">➕ Əsərimi satışa çıxar</button><a class="btn" href="#categories">🎨 Kateqoriyalara bax</a></div>
+<div class="searchbox"><input id="search" placeholder="Rəsm, antika, müəllif və ya əsər axtarın..."><button onclick="searchWorks()">🔎 Axtar</button></div>
+</div>
+<div class="hero-card"><div class="symbol">🏺</div><h3>Satıcı → Kateqoriya → Admin</h3><p>İstifadəçi şəkil və məlumat əlavə edir, kateqoriya seçir. Admin təsdiqləyir. Təsdiqdən sonra əsər həmin kateqoriyada görünür.</p></div>
+</div></div>
+
+<section id="categories">
+<div class="section-head"><div><h2>Kateqoriyalar</h2><p>Əsər əlavə edərkən uyğun kateqoriyanı seçin.</p></div></div>
+<div id="categoryGrid" class="categories"></div>
+<p style="margin-top:14px;color:#786e64;font-size:13px">✓ Kateqoriyaya basdıqda yalnız həmin kateqoriyada <b>admin tərəfindən təsdiqlənmiş</b> elanlar göstərilir.</p>
+</section>
+
+<section id="works">
+<div class="section-head">
+<div><h2>Satışda olan əsərlər</h2><p id="worksSubtitle">Administrator tərəfindən təsdiqlənmiş elanlar.</p></div>
+<div style="display:flex;gap:8px;align-items:center">
+<button id="clearCategoryBtn" class="smallbtn" style="display:none" onclick="clearCategoryFilter()">✕ Kateqoriyanı təmizlə</button>
+<button class="smallbtn" onclick="loadListings()">↻ Yenilə</button>
+</div>
+</div>
+<div id="productGrid" class="products"></div>
+</section>
+
+<div class="about" id="about"><div class="about-inner">
+<h2>Zamanın İzi nədir?</h2>
+<p>Antika əşyaların, rəsm əsərlərinin və tarixi sənət nümunələrinin rəqəmsal mühitdə nümayiş etdirilməsi və alqı-satqısı üçün yaradılmış marketplace platformasıdır. Hər istifadəçi öz elanını yaradır və kateqoriya seçir; administrator isə elanların yayımlanmasına nəzarət edir.</p>
+</div></div>
+</main>
+
+<footer>© 2026 Zamanın İzi — Antika və Rəsm Əsərlərinin Rəqəmsal Ticarət Sərgisi</footer>
+
+<!-- GİRİŞ / QEYDİYYAT -->
+<div id="authModal" class="modal"><div class="box">
+<button class="close" onclick="closeModal('authModal')">×</button>
+<h2>Hesab</h2><p class="sub">Platformaya daxil olun və ya yeni satıcı hesabı yaradın.</p>
+<div class="tabs"><button id="tabLogin" onclick="switchAuth('login')">🔐 Giriş</button><button id="tabRegister" onclick="switchAuth('register')">📝 Qeydiyyat</button></div>
+<div id="loginForm">
+<label>E-poçt</label><input id="loginEmail" type="email" placeholder="email@example.com">
+<label>Şifrə</label><input id="loginPassword" type="password" placeholder="Şifrə">
+<button class="submit" onclick="loginUser()">🔐 Giriş et</button><div id="loginMsg" class="msg"></div>
+</div>
+<div id="registerForm" style="display:none">
+<label>Ad və soyad</label><input id="regName" placeholder="Ad Soyad">
+<label>E-poçt</label><input id="regEmail" type="email" placeholder="email@example.com">
+<label>Şifrə</label><input id="regPassword" type="password" placeholder="Ən azı 6 simvol">
+<button class="submit" onclick="registerUser()">📝 Qeydiyyatdan keç</button><div id="regMsg" class="msg"></div>
+</div>
+</div></div>
+
+<!-- PROFİL -->
+<div id="profileModal" class="modal"><div class="box">
+<button class="close" onclick="closeModal('profileModal')">×</button>
+<div class="profile-head"><div id="profileAvatar" class="profile-big">U</div><div><h2 id="profileName">Profil</h2><div id="profileEmail" class="sub" style="margin:3px 0"></div><span id="profileRole" class="role">Satıcı</span></div></div>
+<label>Ad və soyad</label><input id="profileNameInput">
+<label>Profil şəkli</label><input id="profileAvatarInput" type="file" accept="image/*">
+<button class="submit" onclick="saveProfile()">💾 Profili yadda saxla</button>
+<div style="display:flex;gap:8px;margin-top:12px"><button class="smallbtn" onclick="openListing()">➕ Əsər əlavə et</button><button id="adminOpenBtn" class="smallbtn" style="display:none" onclick="closeModal('profileModal');openAdmin()">⚙️ Admin paneli</button><button class="smallbtn danger" onclick="logoutUser()">🚪 Çıxış et</button></div>
+<div id="profileMsg" class="msg"></div>
+</div></div>
+
+<!-- ƏSƏR ƏLAVƏ ET -->
+<div id="listingModal" class="modal"><div class="box">
+<button class="close" onclick="closeModal('listingModal')">×</button>
+<h2>➕ Əsəri satışa çıxar</h2>
+<p class="sub">Şəkli əlavə edin, məlumatları yazın və əsərin <b>kateqoriyasını seçin</b>. Elan admin təsdiqindən sonra həmin kateqoriyada görünəcək.</p>
+<div class="hint">🎨 Məsələn, rəsm əsəri əlavə edirsinizsə <b>“Rəsm əsərləri”</b> seçin. Sonra admin təsdiq etdikdə əsər “Rəsm əsərləri” bölməsində görünəcək.</div>
+<label>Əsərin adı</label><input id="listingTitle" placeholder="Məsələn: Qədim Şəhər">
+<label>📂 Kateqoriya seçin</label>
+<select id="listingCategory" onchange="selectListingCategory(this.value)">
+<option value="">📂 Kateqoriya seçin</option>
+</select>
+<div id="listingCategoryCards" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px"></div>
+<label>Qiymət (AZN)</label><input id="listingPrice" type="number" min="0" step="0.01" placeholder="2500">
+<label>Əsər haqqında məlumat</label><textarea id="listingDescription" placeholder="Tarixi, materialı, ölçüsü, vəziyyəti və digər məlumatlar..."></textarea>
+<label>🖼️ Əsərin şəkli</label>
+<input id="listingImage" type="file" accept="image/*" onchange="handleListingImage(this)">
+<div id="listingImageStatus" style="margin-top:8px;padding:10px;border:1px dashed #d8cec0;border-radius:8px;background:#faf8f4;color:#75695e;font-size:13px">
+📷 Şəkil seçilməyib
+</div>
+<button class="submit" onclick="createListing()">✓ Elanı göndər</button><div id="listingMsg" class="msg"></div>
+</div></div>
+
+<!-- ADMIN -->
+<div id="adminModal" class="modal"><div class="box wide">
+<button class="close" onclick="closeModal('adminModal')">×</button>
+<h2>⚙️ Administrator paneli</h2><p class="sub">Gələn elanları yoxlayın. Təsdiqlənən elan avtomatik olaraq seçilmiş kateqoriyada görünəcək.</p>
+<div class="admin-grid">
+<div class="admin-card"><h3>⏳ Gözləyən elanlar</h3><div id="pendingList" class="admin-list"></div></div>
+<div class="admin-card"><h3>📂 Kateqoriyalar</h3><div id="adminCategories" class="admin-list"></div>
+<label>Yeni kateqoriya</label><input id="newCatName" placeholder="Məsələn: Əlyazmalar">
+<label>İşarə (emoji)</label><input id="newCatIcon" placeholder="📜">
+<button class="submit" onclick="adminAddCategory()">➕ Kateqoriya əlavə et</button></div>
+</div>
+<div id="adminMsg" class="msg"></div>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://mtjnuwzjmribrzrytjcf.supabase.co";
+const SUPABASE_KEY="sb_publishable_69xqbA0OvhlQGrmABT8Jvw_QXkUEE6C";
+const ADMIN_EMAIL="xkamil.mirhemidzadex@gmail.com";
+let supabaseClient=null;
+let activeCategoryId=null;
+let activeCategoryName="";
+let selectedListingFile=null;
+
+const defaultCategories=[
+ {id:"demo-rsm",name:"Rəsm əsərləri",icon:"🎨"},
+ {id:"demo-antika",name:"Antik əşyalar",icon:"🏺"},
+ {id:"demo-sikke",name:"Sikkə və medallar",icon:"🪙"},
+ {id:"demo-tarix",name:"Tarixi əşyalar",icon:"📜"}
+];
+
+function getSupabase(){
+ if(supabaseClient)return supabaseClient;
+ if(window.supabase&&typeof window.supabase.createClient==="function"){
+  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  return supabaseClient;
+ }
+ return null;
+}
+function showModal(id){document.getElementById(id).classList.add("show")}
+function closeModal(id){document.getElementById(id).classList.remove("show")}
+function msg(id,text,ok=false){const e=document.getElementById(id);if(e){e.textContent=text;e.className="msg "+(ok?"okmsg":"errmsg")}}
+function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
+
+function openAuth(type){showModal("authModal");switchAuth(type)}
+function switchAuth(type){
+ document.getElementById("loginForm").style.display=type==="login"?"block":"none";
+ document.getElementById("registerForm").style.display=type==="register"?"block":"none";
+ document.getElementById("tabLogin").classList.toggle("active",type==="login");
+ document.getElementById("tabRegister").classList.toggle("active",type==="register");
+}
+
+async function registerUser(){
+ const c=getSupabase();if(!c){msg("regMsg","Supabase yüklənməyib və ya internet bağlantısı yoxdur.");return}
+ const name=document.getElementById("regName").value.trim();
+ const email=document.getElementById("regEmail").value.trim();
+ const password=document.getElementById("regPassword").value;
+ if(!name||!email||password.length<6){msg("regMsg","Ad, e-poçt və ən azı 6 simvolluq şifrə daxil edin.");return}
+ const {data,error}=await c.auth.signUp({email,password,options:{data:{full_name:name}}});
+ if(error){msg("regMsg","Qeydiyyat alınmadı: "+error.message);return}
+ if(data.user)await c.from("profiles").upsert({id:data.user.id,full_name:name,email:email},{onConflict:"id"});
+ msg("regMsg",data.session?"✓ Qeydiyyat tamamlandı.":"✓ Hesab yaradıldı. E-poçt təsdiqini tamamlayın.",true);
+}
+
+async function loginUser(){
+ const c=getSupabase();if(!c){msg("loginMsg","Supabase yüklənməyib və ya internet bağlantısı yoxdur.");return}
+ const email=document.getElementById("loginEmail").value.trim();
+ const password=document.getElementById("loginPassword").value;
+ if(!email||!password){msg("loginMsg","E-poçt və şifrəni daxil edin.");return}
+ const {error}=await c.auth.signInWithPassword({email,password});
+ if(error){msg("loginMsg","Giriş alınmadı: "+error.message);return}
+ closeModal("authModal");await refreshUser();
+}
+
+async function logoutUser(){
+ const c=getSupabase();if(c)await c.auth.signOut();
+ closeModal("profileModal");await refreshUser();
+}
+
+async function refreshUser(){
+ const c=getSupabase();if(!c)return;
+ const {data:{user}}=await c.auth.getUser();
+ const logged=!!user;
+ document.getElementById("loginBtn").style.display=logged?"none":"inline-block";
+ document.getElementById("registerBtn").style.display=logged?"none":"inline-block";
+ document.getElementById("userChip").classList.toggle("show",logged);
+ if(!logged)return;
+ const {data:p}=await c.from("profiles").select("*").eq("id",user.id).maybeSingle();
+ const name=p?.full_name||user.user_metadata?.full_name||user.email.split("@")[0];
+ document.getElementById("userName").textContent=name;
+ document.getElementById("avatar").textContent=name[0]?.toUpperCase()||"U";
+ if(p?.avatar_url)document.getElementById("avatar").innerHTML='<img src="'+esc(p.avatar_url)+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';
+}
+
+async function openProfile(){
+ const c=getSupabase();if(!c){openAuth("login");return}
+ const {data:{user}}=await c.auth.getUser();if(!user){openAuth("login");return}
+ const {data:p}=await c.from("profiles").select("*").eq("id",user.id).maybeSingle();
+ const name=p?.full_name||user.user_metadata?.full_name||user.email.split("@")[0];
+ const isAdmin=user.email.toLowerCase()===ADMIN_EMAIL.toLowerCase();
+ document.getElementById("profileName").textContent=name;
+ document.getElementById("profileEmail").textContent=user.email;
+ document.getElementById("profileNameInput").value=name;
+ document.getElementById("profileRole").textContent=isAdmin?"Administrator":"Satıcı";
+ document.getElementById("profileRole").classList.toggle("admin-badge",isAdmin);
+ document.getElementById("adminOpenBtn").style.display=isAdmin?"inline-block":"none";
+ if(p?.avatar_url)document.getElementById("profileAvatar").innerHTML='<img src="'+esc(p.avatar_url)+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';
+ else document.getElementById("profileAvatar").textContent=name[0]?.toUpperCase()||"U";
+ showModal("profileModal");
+}
+
+async function saveProfile(){
+ const c=getSupabase();if(!c)return;
+ const {data:{user}}=await c.auth.getUser();if(!user)return;
+ const name=document.getElementById("profileNameInput").value.trim();
+ if(!name){msg("profileMsg","Ad və soyad boş ola bilməz.");return}
+ let avatar_url=null;
+ const file=document.getElementById("profileAvatarInput").files[0];
+ if(file){
+  const path=user.id+"/profile_"+Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const up=await c.storage.from("artworks").upload(path,file,{upsert:true});
+  if(up.error){msg("profileMsg","Şəkil yüklənmədi: "+up.error.message);return}
+  avatar_url=c.storage.from("artworks").getPublicUrl(path).data.publicUrl;
+ }
+ const payload={id:user.id,full_name:name,email:user.email};
+ if(avatar_url)payload.avatar_url=avatar_url;
+ const {error}=await c.from("profiles").upsert(payload,{onConflict:"id"});
+ if(error){msg("profileMsg","Profil yadda saxlanmadı: "+error.message);return}
+ msg("profileMsg","✓ Profil yeniləndi.",true);await refreshUser();
+}
+
+async function loadCategories(){
+ const c=getSupabase();if(!c)return;
+
+ // Əvvəl bazadakı kateqoriyaları götürürük.
+ let {data,error}=await c.from("categories").select("*").order("name");
+
+ // Baza cavab verməsə və ya boşdursa, istifadəçiyə əsas kateqoriyaları
+ // yenə göstəririk. Bunlar yalnız seçim ekranının ehtiyat variantıdır.
+ if(error||!data||!data.length)data=defaultCategories;
+
+ const grid=document.getElementById("categoryGrid");
+ const select=document.getElementById("listingCategory");
+ const cards=document.getElementById("listingCategoryCards");
+
+ grid.innerHTML="";
+ select.innerHTML='<option value="">📂 Kateqoriya seçin</option>';
+ if(cards)cards.innerHTML="";
+
+ data.forEach(cat=>{
+  const catId=String(cat.id);
+  const optionValue=catId.startsWith("demo-") ? "demo|"+cat.name : catId;
+
+  // Əsas səhifədə kateqoriya kartı
+  const div=document.createElement("div");
+  div.className="category";
+  div.onclick=()=>filterCategory(catId,cat.name);
+  div.innerHTML=cat.image_url?
+   '<img src="'+esc(cat.image_url)+'" alt="'+esc(cat.name)+'"><h3>'+esc(cat.icon||"📁")+' '+esc(cat.name)+'</h3><p class="choose">✓ Təsdiqlənmiş əsərlərə bax</p>':
+   '<div class="placeholder">'+esc(cat.icon||"📁")+'</div><h3>'+esc(cat.name)+'</h3><p class="choose">✓ Təsdiqlənmiş əsərlərə bax</p>';
+  grid.appendChild(div);
+
+  // Əsər əlavə etmə formasındakı açılan seçim
+  const o=document.createElement("option");
+  o.value=optionValue;
+  o.textContent=(cat.icon||"📁")+" "+cat.name;
+  select.appendChild(o);
+
+  // Mobil və Acode WebView-də dropdown görünməsə belə,
+  // kateqoriyaları ayrıca düymə kimi də göstəririk.
+  if(cards){
+   const card=document.createElement("button");
+   card.type="button";
+   card.className="smallbtn";
+   card.style.cssText="text-align:left;padding:12px;background:#faf8f4;cursor:pointer";
+   card.innerHTML=esc(cat.icon||"📁")+" <b>"+esc(cat.name)+"</b>";
+   card.onclick=()=>{
+    select.value=optionValue;
+    selectListingCategory(optionValue);
+   };
+   cards.appendChild(card);
+  }
+ });
+}
+
+function selectListingCategory(value){
+ const cards=document.getElementById("listingCategoryCards");
+ if(!cards)return;
+ [...cards.children].forEach(x=>{
+  x.style.background="#faf8f4";
+  x.style.borderColor="#d8cec0";
+ });
+ const select=document.getElementById("listingCategory");
+ const selectedText=select.options[select.selectedIndex]?.textContent||"";
+ [...cards.children].forEach(x=>{
+  if(x.textContent.trim()===selectedText.trim()){
+   x.style.background="#eee5d8";
+   x.style.borderColor="#c7a66a";
+  }
+ });
+}
+
+function filterCategory(id,name){
+ activeCategoryId=id;activeCategoryName=name;
+ document.getElementById("worksSubtitle").textContent="📂 "+name+" — yalnız admin tərəfindən təsdiqlənmiş elanlar.";
+ document.getElementById("clearCategoryBtn").style.display="inline-block";
+ document.getElementById("works").scrollIntoView({behavior:"smooth"});
+ loadListings();
+}
+function clearCategoryFilter(){
+ activeCategoryId=null;activeCategoryName="";
+ document.getElementById("worksSubtitle").textContent="✓ Administrator tərəfindən təsdiqlənmiş elanlar.";
+ document.getElementById("clearCategoryBtn").style.display="none";
+ loadListings();
+}
+
+async function loadListings(search=""){
+ const c=getSupabase();if(!c)return;
+ let q=c.from("listings").select("*,profiles(full_name),categories(name,icon)").eq("status","approved").order("created_at",{ascending:false});
+ if(activeCategoryId&&!String(activeCategoryId).startsWith("demo-"))q=q.eq("category_id",activeCategoryId);
+ const {data,error}=await q;
+ let items=data||[];
+ if(search)items=items.filter(x=>(x.title+" "+x.description+" "+(x.categories?.name||"")).toLowerCase().includes(search.toLowerCase()));
+ const grid=document.getElementById("productGrid");grid.innerHTML="";
+ if(error){grid.innerHTML='<div class="empty">Elanlar yüklənmədi: '+esc(error.message)+'</div>';return}
+ if(!items.length){grid.innerHTML='<div class="empty">Bu kateqoriyada hələ ✓ admin tərəfindən təsdiqlənmiş əsər yoxdur.</div>';return}
+ items.forEach(x=>{
+  const d=document.createElement("article");d.className="product";
+  d.innerHTML='<div class="product-img">'+(x.image_url?'<img src="'+esc(x.image_url)+'" alt="'+esc(x.title)+'">':'🖼️')+'</div>'+
+  '<div class="product-body"><span class="tag">'+esc(x.categories?.icon||"📁")+" "+esc(x.categories?.name||"Əsər")+'</span>'+
+  '<h3>'+esc(x.title)+'</h3><p>'+esc(x.description||"")+'</p>'+
+  '<div class="price">'+Number(x.price).toLocaleString("az-AZ")+' AZN</div>'+
+  '<div class="seller">Satıcı: '+esc(x.profiles?.full_name||"İstifadəçi")+'</div></div>';
+  grid.appendChild(d);
+ });
+}
+
+async function openListing(){
+ const c=getSupabase();if(!c){openAuth("login");return}
+ const {data:{user}}=await c.auth.getUser();if(!user){openAuth("login");return}
+ await loadCategories();showModal("listingModal");
+}
+
+function handleListingImage(input){
+ const status=document.getElementById("listingImageStatus");
+ const file=input && input.files && input.files.length ? input.files[0] : null;
+ selectedListingFile=file||null;
+
+ if(!file){
+  status.innerHTML="📷 Şəkil seçilməyib";
+  status.style.borderColor="#d8cec0";
+  status.style.background="#faf8f4";
+  return;
+ }
+
+ if(!file.type || !file.type.startsWith("image/")){
+  selectedListingFile=null;
+  input.value="";
+  status.innerHTML="✕ Yalnız şəkil faylı seçin.";
+  status.style.borderColor="#b55";
+  status.style.background="#fff5f5";
+  return;
+ }
+
+ const sizeMB=(file.size/1024/1024).toFixed(2);
+ status.innerHTML="✓ Şəkil seçildi: <b>"+esc(file.name)+"</b> ("+sizeMB+" MB)";
+ status.style.borderColor="#6a8f64";
+ status.style.background="#f4faf2";
+}
+
+async function createListing(){
+ const c=getSupabase();if(!c){msg("listingMsg","Supabase bağlantısı yoxdur.");return}
+ const {data:{user}}=await c.auth.getUser();if(!user){msg("listingMsg","Əvvəlcə qeydiyyatdan keçin və giriş edin.");return}
+ const title=document.getElementById("listingTitle").value.trim();
+ const cat=document.getElementById("listingCategory").value;
+ const price=Number(document.getElementById("listingPrice").value);
+ const desc=document.getElementById("listingDescription").value.trim();
+
+ // Android/Acode WebView-də FileList bəzən yenidən oxunanda boş görünə bilər.
+ // Ona görə seçilən faylı onchange hadisəsində yadda saxlayırıq.
+ const inputFile=document.getElementById("listingImage");
+ const file=(selectedListingFile || (inputFile.files && inputFile.files.length ? inputFile.files[0] : null));
+
+ if(!title||!cat||!price||!desc){
+  msg("listingMsg","Əsərin adını, kateqoriyanı, qiyməti və məlumatı doldurun.");
+  return;
+ }
+ if(!file){
+  msg("listingMsg","🖼️ Şəkil seçilməyib. “Şəkil seç” düyməsinə basıb şəkli seçin və sonra yenidən “✓ Elanı göndər” düyməsinə basın.");
+  return;
+ }
+
+ const path=user.id+"/listing_"+Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+ const up=await c.storage.from("artworks").upload(path,file,{upsert:false,contentType:file.type||"image/jpeg"});
+ if(up.error){
+  msg("listingMsg","🖼️ Şəkil seçildi, amma serverə yüklənmədi: "+up.error.message);
+  return;
+ }
+ const url=c.storage.from("artworks").getPublicUrl(path).data.publicUrl;
+
+ // Ehtiyat kateqoriya seçilibsə (demo|...), onu bazadakı real kateqoriya ID-si ilə əvəz edirik.
+ let realCategoryId=cat;
+ if(cat.startsWith("demo|")){
+  const categoryName=cat.substring(5);
+  const found=await c.from("categories").select("id").eq("name",categoryName).maybeSingle();
+  if(found.error || !found.data){
+   msg("listingMsg","“"+categoryName+"” kateqoriyası verilənlər bazasında yoxdur. Admin panelindən kateqoriyaları yaradın.");
+   return;
+  }
+  realCategoryId=found.data.id;
+ }
+
+ const {error}=await c.from("listings").insert({
+  seller_id:user.id,
+  category_id:realCategoryId,
+  title,
+  description:desc,
+  price,
+  image_url:url,
+  status:"pending"
+ });
+ if(error){msg("listingMsg","Elan yaradılmadı: "+error.message);return}
+ msg("listingMsg","✓ Elan göndərildi. Admin təsdiq etdikdən sonra seçdiyiniz kateqoriyada görünəcək.",true);
+ document.getElementById("listingTitle").value="";
+ document.getElementById("listingCategory").value="";
+ document.getElementById("listingPrice").value="";
+ document.getElementById("listingDescription").value="";
+ document.getElementById("listingImage").value="";
+ selectedListingFile=null;
+ const imageStatus=document.getElementById("listingImageStatus");
+ if(imageStatus){
+  imageStatus.innerHTML="📷 Şəkil seçilməyib";
+  imageStatus.style.borderColor="#d8cec0";
+  imageStatus.style.background="#faf8f4";
+ }
+}
+
+function searchWorks(){
+ const v=document.getElementById("search").value.trim();
+ activeCategoryId=null;activeCategoryName="";
+ document.getElementById("clearCategoryBtn").style.display="none";
+ document.getElementById("worksSubtitle").textContent=v?"🔎 Axtarış — yalnız admin tərəfindən təsdiqlənmiş elanlar.":"✓ Administrator tərəfindən təsdiqlənmiş elanlar.";
+ loadListings(v);
+}
+
+async function openAdmin(){
+ const c=getSupabase();if(!c)return;
+ const {data:{user}}=await c.auth.getUser();
+ if(!user||user.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){alert("Bu bölmə yalnız administrator üçündür.");return}
+ showModal("adminModal");await loadPending();await loadAdminCategories();
+}
+
+async function loadPending(){
+ const c=getSupabase();if(!c)return;
+ const {data,error}=await c.from("listings").select("*,profiles(full_name),categories(name,icon)").eq("status","pending").order("created_at",{ascending:true});
+ const box=document.getElementById("pendingList");box.innerHTML="";
+ if(error){box.innerHTML='<div class="empty">Xəta: '+esc(error.message)+'</div>';return}
+ if(!data?.length){box.innerHTML='<div class="empty">✓ Gözləyən elan yoxdur.</div>';return}
+ data.forEach(x=>{
+  const d=document.createElement("div");d.className="admin-item";
+  d.innerHTML=(x.image_url?'<img src="'+esc(x.image_url)+'">':'<div style="width:58px;height:58px;display:grid;place-items:center">🖼️</div>')+
+  '<div class="grow"><b>'+esc(x.title)+'</b><div style="font-size:12px;color:#777">'+esc(x.categories?.icon||"📁")+" "+esc(x.categories?.name||"Kateqoriya")+' • '+Number(x.price).toLocaleString("az-AZ")+' AZN</div><div style="font-size:12px;color:#777">Satıcı: '+esc(x.profiles?.full_name||"İstifadəçi")+'</div></div>'+
+  '<button class="smallbtn ok" onclick="setListingStatus(\''+esc(x.id)+'\',\'approved\')">✓ Təsdiq</button>'+
+  '<button class="smallbtn danger" onclick="setListingStatus(\''+esc(x.id)+'\',\'rejected\')">✕ Rədd</button>';
+  box.appendChild(d);
+ });
+}
+
+async function setListingStatus(id,status){
+ const c=getSupabase();if(!c)return;
+ const {error}=await c.from("listings").update({status:status}).eq("id",id);
+ if(error){msg("adminMsg","Əməliyyat alınmadı: "+error.message);return}
+ msg("adminMsg",status==="approved"?"✓ Elan təsdiqləndi və kateqoriyasında yayımlandı.":"✓ Elan rədd edildi.",true);
+ await loadPending();await loadListings();
+}
+
+async function loadAdminCategories(){
+ const c=getSupabase();if(!c)return;
+ const {data,error}=await c.from("categories").select("*").order("name");
+ const box=document.getElementById("adminCategories");box.innerHTML="";
+ if(error||!data?.length){box.innerHTML='<div class="empty">Kateqoriyalar bazada yoxdur.</div>';return}
+ data.forEach(x=>{
+  const d=document.createElement("div");d.className="admin-item";
+  d.innerHTML='<div style="font-size:30px">'+esc(x.icon||"📁")+'</div><div class="grow"><b>'+esc(x.name)+'</b></div>';
+  box.appendChild(d);
+ });
+}
+
+async function adminAddCategory(){
+ const c=getSupabase();if(!c)return;
+ const name=document.getElementById("newCatName").value.trim();
+ const icon=document.getElementById("newCatIcon").value.trim()||"📁";
+ if(!name){msg("adminMsg","Kateqoriya adını yazın.");return}
+ const {error}=await c.from("categories").insert({name,icon});
+ if(error){msg("adminMsg","Kateqoriya əlavə edilmədi: "+error.message);return}
+ document.getElementById("newCatName").value="";document.getElementById("newCatIcon").value="";
+ msg("adminMsg","✓ Kateqoriya əlavə edildi.",true);await loadCategories();await loadAdminCategories();
+}
+
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal.show").forEach(x=>x.classList.remove("show"))});
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("show")}));
+
+async function boot(){
+ const c=getSupabase();
+ if(c){
+  c.auth.onAuthStateChange(()=>setTimeout(refreshUser,0));
+  await refreshUser();
+  await loadCategories();
+  await loadListings();
+ }else{
+  document.getElementById("productGrid").innerHTML='<div class="empty">Supabase yüklənmədi. İnternet bağlantısını yoxlayın.</div>';
+ }
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+</script>
+</body>
+</html>
